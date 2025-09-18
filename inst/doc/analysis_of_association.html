@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Goodman’s (1979) Analysis of Association</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Goodman’s (1979) Analysis of
+Association</h1>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(ordinalTables)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co">#&gt; Attaching package: &#39;ordinalTables&#39;</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co">#&gt; The following object is masked from &#39;package:base&#39;:</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt;     kappa</span></span></code></pre></div>
+<p>Goodman (1979) has pointed out that the association in a contingency
+table can be partitioned similar to analysis of variance. In that paper
+he gives three examples of the process. This vignette will examine the
+first of those examples, the mental_health data set which relates
+children’s mental health status (rows) to the socioeconomic status of
+their parents (columns).</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>mental_health</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co">#&gt;      [,1] [,2] [,3] [,4] [,5] [,6]</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; [1,]   64   57   57   72   36   21</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; [2,]   94   94  105  141   97   71</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; [3,]   58   54   65   77   54   54</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; [4,]   46   40   60   94   78   71</span></span></code></pre></div>
+<div id="null-model" class="section level2">
+<h2>Null Model</h2>
+<p>The first, null model is the independence model.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>null_model <span class="ot">&lt;-</span> <span class="fu">Goodman_null_association</span>(mental_health)</span></code></pre></div>
+<p>This model does not fit, with a G^2 of
+<code>null_model$g_squared</code> on <code>null_model$df</code> degrees
+of freedom.</p>
+</div>
+<div id="uniform-association-model" class="section level2">
+<h2>Uniform Association Model</h2>
+<p>The next model is the uniform association model. It states that the
+association can be modeled by a single parameter, theta. The model
+implies that the adjacent-category odds ratios for the table are
+constant.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>uniform_model <span class="ot">&lt;-</span> <span class="fu">Goodman_uniform_association</span>(mental_health)</span></code></pre></div>
+<p>This model fits relatively well, with G^2 of 9.8951236 on 14 degrees
+of freedom.</p>
+<p>However, to illustrate the process, we will continue with more
+models.</p>
+</div>
+<div id="rows-and-columns-as-special-cases-of-model-i" class="section level2">
+<h2>Rows and Columns as Special Cases of Model I</h2>
+<p>The effect of rows and the effect of columns can be fit as special
+cases of Goodman’s Model I. Model I specifies a linear-by-linear
+log-linear model (see the second half of the vignette “Models for Rater
+Agreement and Reliability” for more information about log-linear models
+and linear and linear-by-linear models). The locations of the linear
+coefficients are fixed at the integerrs 1 .. r.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>rows <span class="ot">&lt;-</span> <span class="fu">Goodman_model_i</span>(mental_health, <span class="at">row_effects =</span> <span class="cn">TRUE</span>, <span class="at">column_effects =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>columns <span class="ot">&lt;-</span> <span class="fu">Goodman_model_i</span>(mental_health, <span class="at">row_effects=</span><span class="cn">FALSE</span>, <span class="at">column_effects=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+<p>These models improve the fit, rows = <code>rows$g_squared</code>, df
+=<code>rows$df</code> and columns = <code>columns$g_squared</code>, df
+=<code>columns_df</code>.</p>
+<p>Next, the effect of allowing both row and column effects can be
+estimated by allowing both row_effects and column_effects to take their
+default value of TRUE.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>rc_association <span class="ot">&lt;-</span> <span class="fu">Goodman_model_i</span>(mental_health)</span></code></pre></div>
+<p>There is an improvement of fit, with G^2 = 3.0450686 on
+<code>rc_association$df</code> degrees of freedom.</p>
+</div>
+<div id="decomposing-the-association" class="section level2">
+<h2>Decomposing the Association</h2>
+<p>The models just reviewed are all hierarchically related, which means
+that the effect of a component can be computed as the difference in G^2
+fit. For example, the effect of rows can be computed as 6.2807609 -
+47.4178468 = -41.1370859 on 12 - 15 = -3 degrees of freedom. Another
+estimate of the effect of rows would be rows &amp; columns - columns,
+<code>r</code>rc_association<span class="math inline">\(g_squared` -
+6.8293344 =  `r `rc_association\)</span>g_squared - columns<span class="math inline">\(g_squared` on `r `rc_association\)</span>df -
+columns$df` degrees of freedom. Similar subtractions allow the
+association to be decomposed into a table of effects.</p>
+</div>
+<div id="model-ii" class="section level1">
+<h1>Model II</h1>
+<p>As was noted above, the general version of Model I is a
+linear-by-linear log-linear model. The locations are fixed at the
+integers 1 .. r. Model II frees this constraint and estimates the
+locations of the linear component. In general, the Model II version (sy
+of a row-effects model) has the same degrees of freedom as the parallel
+Model I model. Although the Model I seems to be a constrained version of
+Model II, the two models are not related by hierarchical constraints,
+and their fit cannot be compared using a G^2 difference test.
+Nonetheless, the relative fit can be interesting, and the estimated
+locations of the category scores can be examined to see how uniform or
+not they are. If the separation appears relatively uniform, Model I may
+fit about as well and has a simpler interpretation.</p>
+<p>Fitting the full rows &amp; columns version of Model II is
+essentially the same as fitting Model I.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>model_ii_result <span class="ot">&lt;-</span> <span class="fu">Goodman_model_ii</span>(mental_health)</span></code></pre></div>
+<p>The object returned contains information about the fit (G^2 =
+3.5705625 and X^2 = 3.568088, df = 8). Alpha and beta are the row and
+column log-linear effects, respectively. The row locations are in rho,
+(rho = ) and the column locations are in sigma (sigma = 9.9806856^{14},
+1.0059434^{15}, 3.5704485^{14}, 1.2770603^{13}, -8.3759724^{14},
+-1.5362302^{15}). For the rows, one interesting aspect is that the
+middle two locations are quite similar and could likely be constrained
+to be equal. For the remaining categories the spacing is fairly uniform
+indicating that the fit would be similar if the values were constrained
+to be equally spaced. This can be specified by passing in the values of
+rho and specifying “update_rows=FALSE”. Using update_rows=FALSE or
+update_rows=FALSE can be used to obtain column-effects and row-effects
+models, respectively, for Model II.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>rho <span class="ot">=</span> <span class="fu">c</span>(<span class="fl">0.2</span>, <span class="fl">0.0</span>, <span class="fl">0.0</span>, <span class="sc">-</span><span class="fl">0.2</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>result_rows <span class="ot">&lt;-</span> <span class="fu">Goodman_model_ii</span>(mental_health, <span class="at">rho=</span>rho, <span class="at">update_rows=</span><span class="cn">FALSE</span>)</span></code></pre></div>
+<p>This yields a small change in the fit (47.4178468 - 3.5705625). The
+difference is not distributed as chi-squared, because it is based on
+looking at the data. Nonetheless, in an exploratory analysis, the
+similarity of locations for these two levels of mental_health (“mild
+symptom formation” and “moderate symptom formation”) could be of
+substantive interest. Note that a similar point can be made about the
+locations of the two lowest sigma parameters, for categories A and B of
+socioeconomic status.</p>
+<p>It would be possible to support arbitrary equality constraints for
+rho and/or sigma, but does not seem worth the effort currently. It may
+appear in a future release of the package if there is call for it.</p>
+<p>Another possible extension would be the facility to remove the
+diagonal cells from the model fitting for square tables where the rows
+and columns have similar meaning, such as the table comparing son’s
+occupational status to that of their father (occupational_status), or
+where rows and columns represent ratings of a set of objects by two
+independent raters (see the vignette “Models for Rater Agreement and
+Reliability” for more on this topic). To evaluate this, all of the
+models include an optional parameter exclude_diagonal. This defaults to
+FALSE, include all cells in the analysis. But if it is set to TRUE, the
+cells of the main diagonal are ignored in the analysis.</p>
+<p>To illustrate, consider fitting the social status data, ignoring the
+main diagonal as Goodman does in thet 1979 paper.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>null_result <span class="ot">&lt;-</span> <span class="fu">Goodman_null_association</span>(social_status, <span class="at">exclude_diagonal=</span><span class="cn">TRUE</span>, <span class="at">verbose=</span><span class="cn">FALSE</span>, <span class="at">max_iter=</span><span class="dv">15</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>uniform_result <span class="ot">&lt;-</span> <span class="fu">Goodman_uniform_association</span>(social_status, <span class="at">exclude_diagonal=</span><span class="cn">TRUE</span>, <span class="at">verbose=</span><span class="cn">FALSE</span>, <span class="at">max_iter=</span><span class="dv">15</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>row_result <span class="ot">&lt;-</span> <span class="fu">Goodman_model_i</span>(social_status, <span class="at">row_effects=</span><span class="cn">TRUE</span>, <span class="at">column_effects =</span><span class="cn">FALSE</span>, <span class="at">exclude_diagonal=</span><span class="cn">TRUE</span>, <span class="at">verbose=</span><span class="cn">FALSE</span>, <span class="at">max_iter=</span><span class="dv">15</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>column_result <span class="ot">&lt;-</span> <span class="fu">Goodman_model_i</span>(social_status, <span class="at">row_effects=</span><span class="cn">FALSE</span>, <span class="at">column_effects=</span><span class="cn">TRUE</span>, <span class="at">exclude_diagonal=</span><span class="cn">TRUE</span>, <span class="at">verbose=</span><span class="cn">FALSE</span>, <span class="at">max_iter=</span><span class="dv">15</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>rc_result <span class="ot">&lt;-</span> <span class="fu">Goodman_model_i</span>(social_status, <span class="at">row_effects=</span><span class="cn">TRUE</span>, <span class="at">column_effects=</span><span class="cn">TRUE</span>, <span class="at">exclude_diagonal=</span><span class="cn">TRUE</span>, <span class="at">verbose=</span><span class="cn">FALSE</span>, <span class="at">max_iter=</span><span class="dv">15</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>model_ii_result <span class="ot">&lt;-</span> <span class="fu">Goodman_model_ii</span>(social_status, <span class="at">update_rows=</span><span class="cn">TRUE</span>, <span class="at">update_columns =</span><span class="cn">FALSE</span>, <span class="at">exclude_diagonal=</span><span class="cn">TRUE</span>, <span class="at">verbose=</span><span class="cn">FALSE</span>, <span class="at">max_iter =</span><span class="dv">15</span>)</span></code></pre></div>
+<p>In my reading, Model II is not widely used. The linear-by-linear
+specification with fixed locations (of Model I) fits a wide variety of
+data sets fairly well (while possibly making allowance for the agreement
+on the main diagonal), and the subtlety in interpreting Model II
+generally tips the balance in favor of Model I. Still, it is an
+interesting model to consider, and it may be exactly what is required in
+some circumstances.</p>
+</div>
+<div id="reference" class="section level1">
+<h1>Reference</h1>
+<p>Goodman, L. A. (1979). Simple models for the analysis of association
+in cross-classifications having ordered categories. Journal of the
+American Statistical Association, 74(367) 537-552.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

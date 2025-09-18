@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Models for Rater Agreement and Reliability</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Models for Rater Agreement and
+Reliability</h1>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(ordinalTables)</span></code></pre></div>
+<div id="models-for-rater-agreement-and-reliability" class="section level1">
+<h1>Models for Rater Agreement and Reliability</h1>
+<div id="whats-unique-about-rater-agreement" class="section level2">
+<h2>What’s Unique about Rater Agreement?</h2>
+<p>From one point of view, nothing. Rater agreement studies tend to
+produce r X r tables, where r is the number of rating categories. As
+such, the models that test marginal homogeneity and symmetry are quite
+relevant, asking does one rater score similarly (or higher) than
+another. However, rater agreement data are different in that there are
+usually a surplus of responses on the diagonal, indicating that the
+raters agree. Often it makes sense to explicitly model this excess, and
+the models in this vignette do that.</p>
+<p>Another feature of these models is that they are nearly all regular
+log-linear models. As such they are less interesting, in that they can
+be fit with standard log-linear estimation proceudres, including glm()
+with Poisson family and “log” as the link function. Where things can be
+a bit challenging is that one has to explicitly form the design matrix.
+For some designs this is a bit of a puzzle, and there are some utility
+routines to help in the specification.</p>
+<p>Much of the modeling in this section comes from chapter 2 of von Eye,
+A. &amp; Mun, E. Y. (2005), Analyzing rater agreement: Manifest variable
+methods. Mahwah, NJ: Lawrence Erlbaum.</p>
+</div>
+<div id="the-data" class="section level2">
+<h2>The Data</h2>
+<p>This vignette will use a different source of data from Shoukri
+(2005), p. 80. It is agreement study of two clinicians evaluating
+whether dogs were dehydrated. The lowest score indicates normal, and the
+highest score indicates dehydrated (above 10%).</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">print</span>(dogs)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co">#&gt;      [,1] [,2] [,3] [,4]</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; [1,]  119   10    2    0</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; [2,]    7   28    1    0</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; [3,]    2   13   14    2</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; [4,]    0    0    1    1</span></span></code></pre></div>
+</div>
+<div id="the-basic-main-effects-model" class="section level2">
+<h2>The basic main effects model</h2>
+<p>The baseline model for rater modeling is the main effect model, which
+specifies an intercept and a row (rater 1) effect and a column (rater 2
+effect), but no interaction terms. This is the independence model that
+underlies Cohen’s kappa for nominal items: p_a - p_c kappa = ———– 1 -
+p_c</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>dogs_kappa <span class="ot">&lt;-</span> <span class="fu">kappa</span>(dogs)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">print</span>(dogs_kappa)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; $kappa</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; [1] 0.6351767</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; $se</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; [1] 0.05126776</span></span></code></pre></div>
+<p>p_c is taken as p_i+ times p_+j, which is the model prediction for
+all cells in the main effects model. There is also a weighted version of
+kappa available, weighted_kappa(n, w) where w is the matrix of weights.
+The unweighted kappa for the dogs data is 0.6351767, 0.0512678,
+indicating good agreement betweeen the two clinicians.</p>
+<p>There are two models that specifically include kappa as part of the
+model. The first is by Agresti, 1989, and the second is by Schuster,
+2001. The Agresti model is described as “symmetry plus
+quasi-independence.” It assumes marginal homogeneity, as well as
+assuming that quasi-symmetry holds.</p>
+<p>The Agresti kappa model is available as:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">Agresti_kappa_agreement</span>(dogs)</span></code></pre></div>
+<p>The result is a list with several elements. The first is kappa,
+0.6235352, which is quite similar to the observed value. Estimates of
+the marginal parameters (the moodel assumes that these fit to both
+raters) are also returned, 0.6316093, 0.2278695, 0.1316074, 0.0146445.
+The Pearson chi-squared statistic of 92.3636704 on
+<code>result$df</code> degrees of freedom indicates that the model does
+not fit well to this data.</p>
+<p>The Schuster model also assumes marginal homogeneity. It incorporates
+an underlying symmetry matrix as well. The model is much harder to fit
+acceptably, as reflected in the amount of time and number of iterations
+that the model runs. It does not yield a plausible result for the dogs
+data (not shown: the log(likelihood) decreased, the estimated kappa was
+negative and the residuals were remarkably large for the highest
+category), so we apply it to the vision_data.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">Schuster_symmetric_rater_agreement_model</span>(vision_data)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; 100      -10365.131345958      5669.64113345708      114810.134161738     0.000219059130695239</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; 200      -10365.0027942057      5669.38402995252      114808.82366675     0.000231464328770828</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; 300      -10364.8743346158      5669.12711077268      114807.513696302     0.000243860940594987</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; 400      -10364.7459671253      5668.87037579168      114806.204250146     0.000256248971591903</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; 500      -10364.6176916713      5668.61382488376      114804.895328033     0.000268628427181174</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; 600      -10364.4895081911      5668.35745792331      114803.586929717     0.000280999312775702</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; 700      -10364.3614166219      5668.10127478488      114802.27905495     0.000293361633782037</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; 800      -10364.233416901      5667.84527534316      114800.971703486     0.00030571539560073</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; 900      -10364.1055089659      5667.58945947302      114799.664875078     0.000318060603625277</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; 1000      -10363.9776927541      5667.33382704943      114798.35856948     0.000330397263244574</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; 1100      -10363.8499682032      5667.07837794755      114797.052786446     1.23196687967666e-07</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt; 1200      -10363.7223352507      5666.82311204265      114795.747525731     1.23109851597136e-07</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt; 1300      -10363.5947938345      5666.56802921021      114794.442787091     1.23023071325962e-07</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt; 1400      -10363.4673438923      5666.31312932578      114793.138570279     1.22936348212369e-07</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt; 1500      -10363.339985362      5666.05841226513      114791.834875051     1.22849681910455e-07</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt; 1600      -10363.2127181815      5665.80387790414      114790.531701165     1.22763072074297e-07</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt; 1700      -10363.0855422888      5665.54952611882      114789.229048374     1.22676518357946e-07</span></span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt; 1800      -10362.9584576221      5665.29535678538      114787.926916437     1.22590021468601e-07</span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt; 1900      -10362.8314641195      5665.04136978014      114786.625305109     1.22503581411367e-07</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt; 2000      -10362.7045617192      5664.78756497956      114785.324214149     1.22417197489217e-07</span></span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt; 2100      -10362.5777503596      5664.53394226028      114784.023643312     1.22330869356149e-07</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt; 2200      -10362.451029979      5664.28050149906      114782.723592358     1.22244598070435e-07</span></span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a><span class="co">#&gt; 2300      -10362.3244005158      5664.02724257282      114781.424061045     1.22158383286079e-07</span></span>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a><span class="co">#&gt; 2400      -10362.1978619087      5663.7741653586      114780.125049129     1.22072223954901e-07</span></span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a><span class="co">#&gt; 2500      -10362.0714140962      5663.52126973364      114778.826556372     1.21986120433009e-07</span></span>
+<span id="cb5-27"><a href="#cb5-27" tabindex="-1"></a><span class="co">#&gt; 2600      -10361.945057017      5663.26855557526      114777.52858253     1.2190007342761e-07</span></span>
+<span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a><span class="co">#&gt; 2700      -10361.8187906099      5663.01602276097      114776.231127364     1.21814082241564e-07</span></span>
+<span id="cb5-29"><a href="#cb5-29" tabindex="-1"></a><span class="co">#&gt; 2800      -10361.6926148136      5662.7636711684      114774.934190634     1.21728146879887e-07</span></span>
+<span id="cb5-30"><a href="#cb5-30" tabindex="-1"></a><span class="co">#&gt; 2900      -10361.5665295671      5662.51150067536      114773.637772098     1.21642267347591e-07</span></span>
+<span id="cb5-31"><a href="#cb5-31" tabindex="-1"></a><span class="co">#&gt; 3000      -10361.4405348093      5662.25951115977      114772.341871519     1.21556443298574e-07</span></span>
+<span id="cb5-32"><a href="#cb5-32" tabindex="-1"></a><span class="co">#&gt; 3100      -10361.3146304793      5662.00770249969      114771.046488655     1.21470674737823e-07</span></span>
+<span id="cb5-33"><a href="#cb5-33" tabindex="-1"></a><span class="co">#&gt; 3200      -10361.1888165161      5661.75607457337      114769.751623269     1.21384962372551e-07</span></span>
+<span id="cb5-34"><a href="#cb5-34" tabindex="-1"></a><span class="co">#&gt; 3300      -10361.063092859      5661.50462725915      114768.45727512     1.21299305505521e-07</span></span>
+<span id="cb5-35"><a href="#cb5-35" tabindex="-1"></a><span class="co">#&gt; 3400      -10360.9374594472      5661.25336043552      114767.163443972     1.21213703790579e-07</span></span>
+<span id="cb5-36"><a href="#cb5-36" tabindex="-1"></a><span class="co">#&gt; 3500      -10360.81191622      5661.00227398116      114765.870129585     1.21128157583805e-07</span></span>
+<span id="cb5-37"><a href="#cb5-37" tabindex="-1"></a><span class="co">#&gt; 3600      -10360.6864631168      5660.75136777484      114764.577331722     1.21042666539027e-07</span></span>
+<span id="cb5-38"><a href="#cb5-38" tabindex="-1"></a><span class="co">#&gt; 3700      -10360.5611000772      5660.50064169551      114763.285050146     1.20957231012324e-07</span></span>
+<span id="cb5-39"><a href="#cb5-39" tabindex="-1"></a><span class="co">#&gt; 3800      -10360.4358270405      5660.25009562225      114761.993284618     1.2087185030636e-07</span></span>
+<span id="cb5-40"><a href="#cb5-40" tabindex="-1"></a><span class="co">#&gt; 3900      -10360.3106439466      5659.99972943429      114760.702034902     1.20786525128346e-07</span></span>
+<span id="cb5-41"><a href="#cb5-41" tabindex="-1"></a><span class="co">#&gt; 4000      -10360.1855507349      5659.74954301096      114759.411300762     1.2070125513207e-07</span></span>
+<span id="cb5-42"><a href="#cb5-42" tabindex="-1"></a><span class="co">#&gt; 4100      -10360.0605473453      5659.49953623179      114758.121081961     1.20616039620142e-07</span></span>
+<span id="cb5-43"><a href="#cb5-43" tabindex="-1"></a><span class="co">#&gt; 4200      -10359.9356337176      5659.24970897641      114756.831378264     1.20530879299768e-07</span></span>
+<span id="cb5-44"><a href="#cb5-44" tabindex="-1"></a><span class="co">#&gt; 4300      -10359.8108097917      5659.00006112462      114755.542189433     1.20445774175857e-07</span></span>
+<span id="cb5-45"><a href="#cb5-45" tabindex="-1"></a><span class="co">#&gt; 4400      -10359.6860755076      5658.75059255634      114754.253515235     1.2036072355098e-07</span></span>
+<span id="cb5-46"><a href="#cb5-46" tabindex="-1"></a><span class="co">#&gt; 4500      -10359.5614308052      5658.50130315166      114752.965355434     1.20275727781178e-07</span></span>
+<span id="cb5-47"><a href="#cb5-47" tabindex="-1"></a><span class="co">#&gt; 4600      -10359.4368756248      5658.25219279077      114751.677709794     1.20190786520158e-07</span></span>
+<span id="cb5-48"><a href="#cb5-48" tabindex="-1"></a><span class="co">#&gt; 4700      -10359.3124099064      5658.00326135403      114750.390578083     1.20105900123961e-07</span></span>
+<span id="cb5-49"><a href="#cb5-49" tabindex="-1"></a><span class="co">#&gt; 4800      -10359.1880335904      5657.75450872194      114749.103960065     1.20021068597455e-07</span></span>
+<span id="cb5-50"><a href="#cb5-50" tabindex="-1"></a><span class="co">#&gt; 4900      -10359.063746617      5657.50593477511      114747.817855507     1.1993629089194e-07</span></span>
+<span id="cb5-51"><a href="#cb5-51" tabindex="-1"></a><span class="co">#&gt; 5000      -10358.9395489266      5657.25753939434      114746.532264175     1.19851568065815e-07</span></span>
+<span id="cb5-52"><a href="#cb5-52" tabindex="-1"></a><span class="co">#&gt; 5100      -10358.8154404597      5657.00932246053      114745.247185836     1.19766899421538e-07</span></span>
+<span id="cb5-53"><a href="#cb5-53" tabindex="-1"></a><span class="co">#&gt; 5200      -10358.6914211568      5656.76128385471      114743.962620257     1.19682285315132e-07</span></span>
+<span id="cb5-54"><a href="#cb5-54" tabindex="-1"></a><span class="co">#&gt; 5300      -10358.5674909585      5656.5134234581      114742.678567205     1.19597725751429e-07</span></span>
+<span id="cb5-55"><a href="#cb5-55" tabindex="-1"></a><span class="co">#&gt; 5400      -10358.4436498054      5656.26574115201      114741.395026448     1.19513219681625e-07</span></span>
+<span id="cb5-56"><a href="#cb5-56" tabindex="-1"></a><span class="co">#&gt; 5500      -10358.3198976384      5656.01823681793      114740.111997754     1.19428767812928e-07</span></span>
+<span id="cb5-57"><a href="#cb5-57" tabindex="-1"></a><span class="co">#&gt; 5600      -10358.1962343981      5655.77091033746      114738.829480891     1.19344370501356e-07</span></span>
+<span id="cb5-58"><a href="#cb5-58" tabindex="-1"></a><span class="co">#&gt; 5700      -10358.0726600256      5655.52376159232      114737.547475628     1.19260026698053e-07</span></span>
+<span id="cb5-59"><a href="#cb5-59" tabindex="-1"></a><span class="co">#&gt; 5800      -10357.9491744616      5655.27679046442      114736.265981733     1.19175737461463e-07</span></span>
+<span id="cb5-60"><a href="#cb5-60" tabindex="-1"></a><span class="co">#&gt; 5900      -10357.8257776473      5655.02999683577      114734.984998975     1.19091501742693e-07</span></span>
+<span id="cb5-61"><a href="#cb5-61" tabindex="-1"></a><span class="co">#&gt; 6000      -10357.7024695237      5654.78338058853      114733.704527125     1.19007319546498e-07</span></span>
+<span id="cb5-62"><a href="#cb5-62" tabindex="-1"></a><span class="co">#&gt; 6100      -10357.5792500319      5654.53694160501      114732.424565952     1.18923191931344e-07</span></span>
+<span id="cb5-63"><a href="#cb5-63" tabindex="-1"></a><span class="co">#&gt; 6200      -10357.4561191132      5654.29067976762      114731.145115225     1.18839117497042e-07</span></span>
+<span id="cb5-64"><a href="#cb5-64" tabindex="-1"></a><span class="co">#&gt; 6300      -10357.3330767089      5654.04459495893      114729.866174716     1.18755096599565e-07</span></span>
+<span id="cb5-65"><a href="#cb5-65" tabindex="-1"></a><span class="co">#&gt; 6400      -10357.2101227603      5653.79868706168      114728.587744195     1.18671129243649e-07</span></span>
+<span id="cb5-66"><a href="#cb5-66" tabindex="-1"></a><span class="co">#&gt; 6500      -10357.0872572088      5653.5529559587      114727.309823432     1.18587215785277e-07</span></span>
+<span id="cb5-67"><a href="#cb5-67" tabindex="-1"></a><span class="co">#&gt; 6600      -10356.9644799959      5653.30740153294      114726.032412199     1.18503355526666e-07</span></span>
+<span id="cb5-68"><a href="#cb5-68" tabindex="-1"></a><span class="co">#&gt; 6700      -10356.8417910632      5653.06202366755      114724.755510268     1.18419548823787e-07</span></span>
+<span id="cb5-69"><a href="#cb5-69" tabindex="-1"></a><span class="co">#&gt; 6800      -10356.7191903523      5652.81682224577      114723.47911741     1.18335795681353e-07</span></span>
+<span id="cb5-70"><a href="#cb5-70" tabindex="-1"></a><span class="co">#&gt; 6900      -10356.5966778049      5652.57179715098      114722.203233397     1.18252095401528e-07</span></span>
+<span id="cb5-71"><a href="#cb5-71" tabindex="-1"></a><span class="co">#&gt; 7000      -10356.4742533628      5652.32694826673      114720.927858003     1.18168448340266e-07</span></span>
+<span id="cb5-72"><a href="#cb5-72" tabindex="-1"></a><span class="co">#&gt; 7100      -10356.3519169677      5652.08227547665      114719.652990999     1.18084854150974e-07</span></span>
+<span id="cb5-73"><a href="#cb5-73" tabindex="-1"></a><span class="co">#&gt; 7200      -10356.2296685617      5651.83777866455      114718.378632158     1.18001313892171e-07</span></span>
+<span id="cb5-74"><a href="#cb5-74" tabindex="-1"></a><span class="co">#&gt; 7300      -10356.1075080866      5651.59345771435      114717.104781254     1.17917825812115e-07</span></span>
+<span id="cb5-75"><a href="#cb5-75" tabindex="-1"></a><span class="co">#&gt; 7400      -10355.9854354845      5651.34931251012      114715.831438061     1.1783439132061e-07</span></span>
+<span id="cb5-76"><a href="#cb5-76" tabindex="-1"></a><span class="co">#&gt; 7500      -10355.8634506974      5651.10534293605      114714.558602351     1.1775100971974e-07</span></span>
+<span id="cb5-77"><a href="#cb5-77" tabindex="-1"></a><span class="co">#&gt; 7600      -10355.7415536677      5650.86154887648      114713.2862739     1.17667680662851e-07</span></span>
+<span id="cb5-78"><a href="#cb5-78" tabindex="-1"></a><span class="co">#&gt; 7700      -10355.6197443373      5650.61793021587      114712.014452482     1.17584404505878e-07</span></span>
+<span id="cb5-79"><a href="#cb5-79" tabindex="-1"></a><span class="co">#&gt; 7800      -10355.4980226488      5650.37448683883      114710.743137871     1.17501180902149e-07</span></span>
+<span id="cb5-80"><a href="#cb5-80" tabindex="-1"></a><span class="co">#&gt; 7900      -10355.3763885445      5650.13121863007      114709.472329843     1.17418010207597e-07</span></span>
+<span id="cb5-81"><a href="#cb5-81" tabindex="-1"></a><span class="co">#&gt; 8000      -10355.2548419667      5649.88812547448      114708.202028173     1.17334892075532e-07</span></span>
+<span id="cb5-82"><a href="#cb5-82" tabindex="-1"></a><span class="co">#&gt; 8100      -10355.1333828579      5649.64520725705      114706.932232636     1.17251826510565e-07</span></span>
+<span id="cb5-83"><a href="#cb5-83" tabindex="-1"></a><span class="co">#&gt; 8200      -10355.0120111609      5649.40246386291      114705.662943009     1.17168813517298e-07</span></span>
+<span id="cb5-84"><a href="#cb5-84" tabindex="-1"></a><span class="co">#&gt; 8300      -10354.8907268181      5649.15989517733      114704.394159067     1.17085852749002e-07</span></span>
+<span id="cb5-85"><a href="#cb5-85" tabindex="-1"></a><span class="co">#&gt; 8400      -10354.7695297723      5648.91750108571      114703.125880587     1.17002944912928e-07</span></span>
+<span id="cb5-86"><a href="#cb5-86" tabindex="-1"></a><span class="co">#&gt; 8500      -10354.6484199662      5648.67528147357      114701.858107346     1.16920088608325e-07</span></span>
+<span id="cb5-87"><a href="#cb5-87" tabindex="-1"></a><span class="co">#&gt; 8600      -10354.5273973427      5648.43323622659      114700.590839121     1.16837285245109e-07</span></span>
+<span id="cb5-88"><a href="#cb5-88" tabindex="-1"></a><span class="co">#&gt; 8700      -10354.4064618447      5648.19136523054      114699.324075689     1.16754533422487e-07</span></span>
+<span id="cb5-89"><a href="#cb5-89" tabindex="-1"></a><span class="co">#&gt; 8800      -10354.2856134151      5647.94966837136      114698.057816827     1.16671834550397e-07</span></span>
+<span id="cb5-90"><a href="#cb5-90" tabindex="-1"></a><span class="co">#&gt; 8900      -10354.164851997      5647.70814553511      114696.792062314     1.16589186876651e-07</span></span>
+<span id="cb5-91"><a href="#cb5-91" tabindex="-1"></a><span class="co">#&gt; 9000      -10354.0441775334      5647.46679660797      114695.526811928     1.16506591811197e-07</span></span>
+<span id="cb5-92"><a href="#cb5-92" tabindex="-1"></a><span class="co">#&gt; 9100      -10353.9235899675      5647.22562147626      114694.262065448     1.16424048304507e-07</span></span>
+<span id="cb5-93"><a href="#cb5-93" tabindex="-1"></a><span class="co">#&gt; 9200      -10353.8030892426      5646.98462002644      114692.997822651     1.16341557063831e-07</span></span>
+<span id="cb5-94"><a href="#cb5-94" tabindex="-1"></a><span class="co">#&gt; 9300      -10353.682675302      5646.74379214508      114691.734083317     1.16259117390967e-07</span></span>
+<span id="cb5-95"><a href="#cb5-95" tabindex="-1"></a><span class="co">#&gt; 9400      -10353.5623480889      5646.50313771889      114690.470847225     1.16176729993171e-07</span></span>
+<span id="cb5-96"><a href="#cb5-96" tabindex="-1"></a><span class="co">#&gt; 9500      -10353.4421075468      5646.26265663472      114689.208114156     1.16094393820835e-07</span></span>
+<span id="cb5-97"><a href="#cb5-97" tabindex="-1"></a><span class="co">#&gt; 9600      -10353.3219536192      5646.02234877954      114687.945883888     1.16012109581209e-07</span></span>
+<span id="cb5-98"><a href="#cb5-98" tabindex="-1"></a><span class="co">#&gt; 9700      -10353.2018862496      5645.78221404045      114686.684156202     1.15929876576027e-07</span></span>
+<span id="cb5-99"><a href="#cb5-99" tabindex="-1"></a><span class="co">#&gt; 9800      -10353.0819053818      5645.54225230466      114685.422930878     1.15847695512544e-07</span></span>
+<span id="cb5-100"><a href="#cb5-100" tabindex="-1"></a><span class="co">#&gt; 9900      -10352.9620109592      5645.30246345957      114684.162207698     1.15765566043863e-07</span></span>
+<span id="cb5-101"><a href="#cb5-101" tabindex="-1"></a><span class="co">#&gt; 10000      -10352.8422029257      5645.06284739264      114682.901986442     1.15683487471663e-07</span></span></code></pre></div>
+<p>The iterations are slow (about 1 sec per 100 iterations). It runs for
+the full 10,000 iterations specified by default, in spite of using the
+Newton-Raphson method (it is likely that the performance of this
+function will be improved in future versions of the package). At every
+100 cycles the function outputs the iteration number, log(likelihood),
+G^2 and X^2 and the convergence value, whihc is the relative improvement
+in log(likelihood) value. For the vision data the observed kappa is
+0.5953888, 0.0070393. The model’s final estimate is close to this,
+0.5953852. It is a bit hard to evaluate the model fit, given that the
+iterations did not converge, but the G^2 values that were printed out
+indicate very poor fit to the data (the X^2 values were even more
+extreme). Running to convergence of 1.0e-9 requires 244,503 iterations.
+The final kappa estimate of 0.5953344 is very close to the observed
+kappa of 0.5953888, 0.0070393. The final model yields a G^2 of 5409.781
+on 9 degrees of freedom.</p>
+<p>We note that the Agresti model:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">Agresti_kappa_agreement</span>(vision_data)</span></code></pre></div>
+<p>runs substantially more quickly and fits this data set substantially
+better, with G^2 of 409.7778011 on 11 degrees of freedom, although it
+does not fit in an absolute sense.</p>
+<p>To show that the kappa-based models can fit, we look at the
+budget_actual data. Fitting this model:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>s_result <span class="ot">&lt;-</span> <span class="fu">Schuster_symmetric_rater_agreement_model</span>(budget_actual)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt; 100      -149.012309151138      2.96905386545657      3.07236917550835     0.00790303078865798</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; 200      -149.010817704918      2.96607097301722      3.06975109518432     0.00791311886943114</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; 300      -149.009343620158      2.96312280349772      3.06716522785273     0.00792308971643707</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; 400      -149.007886692519      2.96020894821833      3.06461118553905     0.00793294470492557</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; 500      -149.00644672009      2.95732900335991      3.0620885849234     0.00794268519389665</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; 600      -149.005023503362      2.95448256990533      3.05959704728408     0.00795231252629077</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; 700      -149.0036168452      2.95166925358144      3.05713619844183     0.00796182802918456</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; 800      -149.002226550811      2.94888866480201      3.05470566870467     0.00797123301397594</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; 900      -149.000852427715      2.94614041861118      3.0523050928136     0.00798052877657195</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; 1000      -148.999494285723      2.94342413462768      3.04993410988885     0.00798971659757486</span></span></code></pre></div>
+<p>yields acceptable fit (G^2 = 2.9433971 on 5 degrees of freedom), as
+does fitting the Agresti kappa model:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>a_result <span class="ot">&lt;-</span> <span class="fu">Agresti_kappa_agreement</span>(budget_actual)</span></code></pre></div>
+<p>which gives a G^2 of 6.6831842 on 5 degrees of freedom. Again, the
+two kappa estimates, 0.2851063 and 0.2788086 are not that different than
+the observed kappa of 0.2845944, 0.0619068.</p>
+<p>It is worth noting that symmetry (which is assumed by both kappa
+models) fits the budget_actual data:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>stuart_result <span class="ot">&lt;-</span> <span class="fu">Stuart_marginal_homogeneity</span>(budget_actual)</span></code></pre></div>
+<p>yields a X^2 of 1.0889064 on 2 degrees of freedom, indicating that
+symmetry is plausible for this data.</p>
+<p>In the final analysis, neither of these specialized kappa models does
+a good job of describing the vision data. Both models assume marginal
+homogeneity, and we know from the vignette “Checking Whether Margins are
+(Stochastically) Ordered” that marginal homogeneity can be rejected for
+the vision data. When marginal homogeneity was satisfied in the
+budget_actual data, both models yielded acceptable fit. It appears that
+for these models to fit, marginal homogeneity must be satisfied.
+Conversely, to fit a wide variety of rater data sets acceptably, it
+appears that a (kappa-based) model must allow for heterogeneous
+margins.</p>
+</div>
+</div>
+<div id="regular-log-linear-models" class="section level1">
+<h1>Regular Log-linear Models</h1>
+<p>For the fitting of general log-linear models, the function
+fit_log_Linear(data, design_matrix) is provided. It uses the glm()
+function, with family set to poisson(link=“log”), This generates results
+that match various published results of specific log-linear models in
+the literature.</p>
+<p>To aid in fitting these models, several design matrices are available
+with names beginning “log_linear”. There are methods:</p>
+<ul>
+<li>create a basic design matrix for the independent rows and columns
+model (main_effects_design)</li>
+<li>create a matrix with a single diagonal parameter delta
+(equal_weight_agreement_design)</li>
+<li>add all diagonals terms for a model with a separate kappa per
+category</li>
+<li>create a linear-by-linear term</li>
+<li>append a new column (such as the linear-by-linear) to a design
+matrix</li>
+<li>remove a column from a design matrix</li>
+<li>convert a matrix of observed counts into a vector that aligns with
+the design matrices</li>
+</ul>
+<p>These features are intended to aid in fitting additional models not
+(yet) implemented in this package.</p>
+<div id="main-effects-model" class="section level2">
+<h2>Main Effects Model</h2>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">von_Eye_main_effect</span>(dogs)</span></code></pre></div>
+<p>This line creates the design matrix using model.matrix and specifying
+contrast coding. The result is a list. The first element is beta
+1.0413553, 1.7287346, 0.4370563, 0.2875245, 1.6588203, 0.7386156,
+-0.3028382, the vector of regression parameters. Standard errors of beta
+are given in 0.2376666, 0.1982025, 0.2221628, 0.2271485, 0.1729861,
+0.1892666, 0.2319388. The expected counts are returned as 83.84, 23.04,
+19.84, 1.2800001, 33.405, 9.18, 7.905, 0.51, 11.79, 3.24, 2.79, 0.18,
+1.965, 0.54, 0.465, 0.03 is a vector containing expected counts. The X^2
+is returned 199.3987398, as well as G^2 160.7504124 and the degrees of
+freedom 9. Finally, the covariance matrix for the regression parameters
+is returned as the cov member of the list. The model obviously does not
+fit these data. Examining the residuals 35.16, -16.04, -17.84,
+-1.2800001, -23.405, 18.82, 5.095, -0.51, -9.79, -2.24, 11.21, 0.82,
+-1.965, -0.54, 1.535, 0.97 reveals very large, positive residuals where
+the diagonal is being under-predicted, and negative entries elsewhere,
+where the model over-predicts.</p>
+</div>
+<div id="the-weight-by-response-category-model" class="section level2">
+<h2>The Weight by Response Category model</h2>
+<p>This model adds to the main effect model by placing specific elements
+for each of the diagonal terms, delta_ii. The weights applied to each
+diagonal cell are equal, and only a single parameter is fit for the
+table.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>result2 <span class="ot">&lt;-</span> <span class="fu">von_Eye_equal_weighted_diagonal</span>(dogs)</span></code></pre></div>
+<p>While it still does not fit, this model is a noticeable improvement
+over the previous one. The reduction in G^2 is 137.9708965 on 1 degree
+of freedom.</p>
+<p>From a substantive point of view, it may be that certain agreements
+are more important than others. For example, in a medical setting it may
+be that the extreme two categories with scores of 1 and 4 are more
+important than disagreement between the middle two categories. So, one
+might assign weights of 1 to the 1,1 cell and the 4,4 cell, and weights
+of 3 to the middle 2,2 and 3,3 cells. To fit this model, the first step
+is to create the vector of weights, and then modify the design matrix to
+apply the weights to the cells.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">log_linear_main_effect_design</span>(dogs)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>x_prime <span class="ot">&lt;-</span> <span class="fu">log_linear_add_all_diagonals</span>(dogs, x)</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>x_prime_prime <span class="ot">&lt;-</span> <span class="fu">von_Eye_weight_by_response_category_design</span>(dogs, x_prime, w)</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>result3 <span class="ot">&lt;-</span> <span class="fu">log_linear_fit</span>(dogs, x_prime_prime)</span></code></pre></div>
+<p>Because the weights are specified a priori, the degrees of freedom
+for this model are the same as for the equal weight agreement design.
+The G^2 is improved, decreasing by -10.6707092. The overall fit, is
+marginal, with a G^2 of 12.1088067 on 9 degrees of freedom, with a
+p-value of 0.0333269.</p>
+</div>
+<div id="unequal-weights-on-the-diagonal" class="section level2">
+<h2>Unequal Weights on the Diagonal</h2>
+<p>A less constrained model allows the parameters for the diagonal to be
+estimated.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>result4 <span class="ot">&lt;-</span> <span class="fu">von_Eye_diagonal</span>(dogs)</span></code></pre></div>
+<p>This fits better than the weight_by response model, with a G^2 of
+12.1088067 on 5 degrees of freedom. However, it still demonstrates a
+significant lack of fit.</p>
+</div>
+<div id="agrestis-model-for-ordinal-agreeement" class="section level2">
+<h2>Agresti’s Model for Ordinal Agreeement</h2>
+<p>Agresti (1988) suggested a modification to the last model that
+includes a linear-by-linear component. This can be generated using
+log_linear_create_linear_by_linear(dogs). This creates a
+linear-by-linear predictor to add to the model, using the integer
+scores. The function also takes an optional parameter “centered”, which
+indicates whether the linear terms should be centered by having the mean
+subtracted from each entry before they are multiplied together. It
+returns a vector containing the new predictor. This can be added to an
+existing design matrix using log_linear_append_column(). This takes the
+existing design matrix and the vector x_new to be added, and returns a
+new design matrix. There is an optional third parameter that specifies
+what column x_new should reside in the new design matrix. This defaults
+to placing the column on the far right.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>linear <span class="ot">&lt;-</span> <span class="fu">log_linear_create_linear_by_linear</span>(dogs, <span class="at">centered=</span><span class="cn">TRUE</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="fu">print</span>(linear)</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="co">#&gt;  [1]  2.25  0.75 -0.75 -2.25  0.75  0.25 -0.25 -0.75 -0.75 -0.25  0.25  0.75</span></span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">#&gt; [13] -2.25 -0.75  0.75  2.25</span></span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">log_linear_main_effect_design</span>(dogs)</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>x_new <span class="ot">&lt;-</span> <span class="fu">log_linear_append_column</span>(x, linear)</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="fu">print</span>(x_new)</span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co">#&gt;       [,1] [,2] [,3] [,4] [,5] [,6] [,7]  [,8]</span></span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt;  [1,]    1    1    0    0    1    0    0  2.25</span></span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt;  [2,]    1    1    0    0    0    1    0  0.75</span></span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a><span class="co">#&gt;  [3,]    1    1    0    0    0    0    1 -0.75</span></span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a><span class="co">#&gt;  [4,]    1    1    0    0   -1   -1   -1 -2.25</span></span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="co">#&gt;  [5,]    1    0    1    0    1    0    0  0.75</span></span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a><span class="co">#&gt;  [6,]    1    0    1    0    0    1    0  0.25</span></span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a><span class="co">#&gt;  [7,]    1    0    1    0    0    0    1 -0.25</span></span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a><span class="co">#&gt;  [8,]    1    0    1    0   -1   -1   -1 -0.75</span></span>
+<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a><span class="co">#&gt;  [9,]    1    0    0    1    1    0    0 -0.75</span></span>
+<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a><span class="co">#&gt; [10,]    1    0    0    1    0    1    0 -0.25</span></span>
+<span id="cb14-19"><a href="#cb14-19" tabindex="-1"></a><span class="co">#&gt; [11,]    1    0    0    1    0    0    1  0.25</span></span>
+<span id="cb14-20"><a href="#cb14-20" tabindex="-1"></a><span class="co">#&gt; [12,]    1    0    0    1   -1   -1   -1  0.75</span></span>
+<span id="cb14-21"><a href="#cb14-21" tabindex="-1"></a><span class="co">#&gt; [13,]    1   -1   -1   -1    1    0    0 -2.25</span></span>
+<span id="cb14-22"><a href="#cb14-22" tabindex="-1"></a><span class="co">#&gt; [14,]    1   -1   -1   -1    0    1    0 -0.75</span></span>
+<span id="cb14-23"><a href="#cb14-23" tabindex="-1"></a><span class="co">#&gt; [15,]    1   -1   -1   -1    0    0    1  0.75</span></span>
+<span id="cb14-24"><a href="#cb14-24" tabindex="-1"></a><span class="co">#&gt; [16,]    1   -1   -1   -1   -1   -1   -1  2.25</span></span>
+<span id="cb14-25"><a href="#cb14-25" tabindex="-1"></a>result5 <span class="ot">&lt;-</span> <span class="fu">log_linear_fit</span>(dogs, x_new)</span></code></pre></div>
+<p>This model can also be specified directly:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>result5b <span class="ot">&lt;-</span> <span class="fu">von_Eye_linear_by_linear</span>(dogs)</span></code></pre></div>
+<p>Just including the linear-by-linear term does not fit, although the
+decrease in G^2 is large, -5.0141809. Adding the diagonal terms:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>result6 <span class="ot">&lt;-</span> <span class="fu">von_Eye_diagonal_linear_by_linear</span>(dogs)</span></code></pre></div>
+<p>provides a large improvement in fit, 15.4903945 on 4. This model’s
+fit, 2.2749406 on 4 degrees of freedom is non-significant, indicating an
+acceptable fit.</p>
+<p>One question is whether the separate diagonal terms are needed, or
+whether they can be constrained to be equal. Fitting this model is
+straightforward with the tools in this vignette.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">log_linear_equal_weight_agreement_design</span>(dogs)</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>linear <span class="ot">&lt;-</span> <span class="fu">log_linear_create_linear_by_linear</span>(dogs, <span class="at">centered=</span><span class="cn">TRUE</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>x_final <span class="ot">&lt;-</span> <span class="fu">log_linear_append_column</span>(x, linear)</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>result8 <span class="ot">&lt;-</span> <span class="fu">log_linear_fit</span>(dogs, x_final)</span></code></pre></div>
+<p>The final result has a G^2 of 5.6594019 on 7 indicating acceptable
+fit. This model is more parsimonious than the previous one, while still
+demonstrating acceptable fit.</p>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p>Agresti, A. (1988). A model for agreement between ratings on an
+ordinal scale. Biometrics, 44(2), 539-548. Agresti, A. (1989). An
+agreement model with kappa as parameter. Statistics and Probability
+Letters, 7, 271-273. Schuster, C. (2001). Kappa as a parameter of a
+symmetry model for rater agreement. Journal of Educational and
+Behavioral Statistics, 26(3), 331-342. Shoukri, M. M. (2005). Measures
+of interobserver agreement. New York: Chapman &amp; Hall. von Eye, A.
+&amp; Mun, K. Y. (2005). Analyzing rater agreement: Manifest variable
+methods. Mahwah, NJ: Lawrence Erlbaum.</p>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
